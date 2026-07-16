@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Profile {
+  id         Int     @id @default(autoincrement())
+  name       String
+  email      String  @unique
+  age        Int
+  phone      String
+  address    String
+  occupation String
+  isActive   Boolean @default(true)
+}
+
+model User {
+  id     Int     @id @default(autoincrement())
+  name   String
+  email  String  @unique
+  dob    String
+  phone  String
+  status Boolean @default(true)
+}
+
+model Testimonial {
+  id       Int     @id @default(autoincrement())
+  name     String
+  role     String?
+  message  String
+  image    String?
+  rating   Int
+  isActive Boolean @default(true)
+}
